@@ -1,4 +1,4 @@
-# A Hybrid Quadrature Scheme for Simulating the Rough Bergomi Variance Process, Verified Against Exact Cholesky Simulation
+# The Randomized Kaczmarz Method for Solving Overdetermined Linear Systems
 
 Put your abstract here.
 
