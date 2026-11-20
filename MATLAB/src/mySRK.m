@@ -1,11 +1,11 @@
-function [x, itCount, residualVec] = SRK(A, b, x0, maxIt, tol)
+function [x, itCount, residualVec] = mySRK(A, b, x0, maxIt, tol)
 % 
 % [x, itCount, residualVec] = mySRK(A, b, x0, maxIt, tol)
 %
-% This function approximates the solution to Ax = b using the simple 
-% randomized Kaczmarz method. Compared to the classical Kaczmarz method,
-% this variation randomly selects a row for each iteration using a norm-
-% proportional probabilty distribution. 
+% This function approximates the solution to Ax = b using the Simple 
+% Randomized Kaczmarz method. Compared to the standard Kaczmarz method, 
+% this randomized variation randomly selects a row for each iteration using
+% a uniform probabilty distribution. 
 %
 % Inputs:
 % A = m-by-n matrix
@@ -31,13 +31,10 @@ residualVec = zeros(maxIt, 1);
 % Calculate the norm of matrix A as these will be used repeatedly
 aNormSq = sum(abs(A).^2, 2);
 
-% Create a cumulative norm-proportional probability distribution 
-p = aNormSq/sum(aNormSq);
-pDist = cumsum(p);
 
 % Begin cycle of Kazmarz iterations
 for k = 1:maxIt
-    i = find(rand() <= pDist, 1); % finds the first row from a norm probability distribution that is less than a random number from 0-1. 
+    i = randi(m); % randomly selects a row
     row = A(i,:);
     x = x + ((b(i) - row * x) / (aNormSq(i)) * row'); % update approximation
     

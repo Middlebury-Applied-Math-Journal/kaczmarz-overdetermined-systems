@@ -1,0 +1,59 @@
+%% Experiment 1: Row Selection
+% Creates a coherent matrix and tests convergence of a system Ax=b between
+% various Kaczmarz variation. This experiments demonstrates how
+% randomization improves convergence speeds
+clear all
+% 1. Create a variable matrix and coherent matrix
+
+rng (1);
+% Establish dimensions of matrix A
+m = 1500;
+n = 300;
+num_cluster = 150; % establish number of direction clusters that is a multiple of the rows
+
+% Create a variable matrix with independent random rows
+A_well = randn(m, n);
+
+% Create an coherent matrix with groups of parallel rows
+rows_per_cluster = floor(m/num_cluster); 
+A_coherent = zeros(m, n); % initilize matrix
+
+i = 1; % index counter
+
+for k = 1:num_cluster
+    direction_vector = randn(1, n); % establishes direction for cluster
+    for p = 1:rows_per_cluster
+        A_coherent(i, :) = direction_vector + .001 * randn(1, n); % fill in rows with direction vector with small perturbations
+        i = i + 1;
+    end
+end
+
+disp(cond(A_coherent)) % Check conditioning
+
+% 2. Test coherent matrix against Kaczmarz variations
+% Initialize parameters
+x_true = randn(n, 1);
+b = A_coherent * x_true;
+x0 = zeros(n, 1);
+maxIt = 5000;
+tol = 10^(-3); % tolerance of 10^(-4) leads to error floor
+
+[x1, itCount1, residualVec1] = myKaczmarz(A_coherent, b, x0, maxIt, tol);
+[x2, itCount2, residualVec2] = myRK(A_coherent, b, x0, maxIt, tol);
+[x3, itCount3, residualVec3] = mySRK(A_coherent, b, x0, maxIt, tol);
+[x4, itCount4, residualVec4] = mySRKWOR(A_coherent, b, x0, maxIt, tol);
+
+
+figure
+hold on
+plot(1:itCount1, residualVec1, LineWidth=2)
+plot(1:itCount2, residualVec2, LineWidth=2)
+plot(1:itCount3, residualVec3, LineWidth=2)
+plot(1:itCount4, residualVec4, LineWidth=2)
+hold off
+xlabel("Iteration Count")
+ylabel("Relative Residual")
+title("Convegence Comparison for an Coherent Matrix")
+legend('Classical Kaczmarz', 'RK', 'SRK', 'SRKWOR')
+grid on
+
