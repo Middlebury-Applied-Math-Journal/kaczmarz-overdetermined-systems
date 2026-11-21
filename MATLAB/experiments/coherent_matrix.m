@@ -50,6 +50,6 @@ hold off
 xlabel("Iteration Count")
 ylabel("Relative Residual")
 title("Row Selection Convegence for a Coherent Matrix")
-legend('Classical Kaczmarz', 'RK', 'SRK', 'SRKWOR')
+legend('CK', 'RK', 'SRK', 'SRKWOR')
 grid on
 
