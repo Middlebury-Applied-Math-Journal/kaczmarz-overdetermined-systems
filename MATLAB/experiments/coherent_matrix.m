@@ -34,10 +34,10 @@ x_true = randn(n, 1);
 b = A_coherent * x_true;
 x0 = zeros(n, 1);
 
-[x1, itCount1, residualVec1] = myKaczmarz(A_coherent, b, x0, maxIt, tol);
-[x2, itCount2, residualVec2] = myRK(A_coherent, b, x0, maxIt, tol);
-[x3, itCount3, residualVec3] = mySRK(A_coherent, b, x0, maxIt, tol);
-[x4, itCount4, residualVec4] = mySRKWOR(A_coherent, b, x0, maxIt, tol);
+[x1, itCount1, residualVec1, errorVec1] = myKaczmarz(A_coherent, b, x0, maxIt, tol, x_true);
+[x2, itCount2, residualVec2, errorVec2] = myRK(A_coherent, b, x0, maxIt, tol, x_true);
+[x3, itCount3, residualVec3, errorVec3] = mySRK(A_coherent, b, x0, maxIt, tol, x_true);
+[x4, itCount4, residualVec4, errorVec4] = mySRKWOR(A_coherent, b, x0, maxIt, tol, x_true);
 
 
 figure

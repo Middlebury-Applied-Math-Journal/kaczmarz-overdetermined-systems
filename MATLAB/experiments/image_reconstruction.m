@@ -9,7 +9,6 @@ pixel = 32;
 m = 3000;
 n = pixel^2;
 density = .50; % how sparse our matrix should be
-num_cluster = 500; % establish number of direction clusters that is a multiple of the rows
 maxIt = 5000;
 tol = 0.005;
 
@@ -29,7 +28,7 @@ b = A*x_true;
 x0 = zeros(n, 1);
 
 % Plug in our inputs into myKaczmarz
-[x, itCount, residualVec] = myKaczmarz(A, b, x0, maxIt, tol);
+[x, itCount, residualVec, errorVec] = myKaczmarz(A, b, x0, maxIt, tol, x_true);
 
 imageApprox = reshape(x, [pixel,pixel]); % Reshape our vector back into an image format
 imageInitial = reshape(x0, [pixel,pixel]);

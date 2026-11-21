@@ -1,6 +1,6 @@
-%% Experiment 3: Random Variations solving systems with Variable Matrices
+%% Experiment 3: Kaczmarz Variations solving systems with Non-Coherent Matrices
 % In this experiment, we will test the Classical and various Randomized
-% Kaczmarz methods. Our system will have a variable matrix that is well
+% Kaczmarz methods. Our system will have a non-coherent matrix that is well
 % conditioned. We will test both iteration count and computation time. 
 clear all
 
@@ -13,21 +13,21 @@ maxIt = 20000;
 tol = 0.005;
 numSims = 3;
 
-% 1. Create a variable matrix
-% Create a variable matrix with independent random rows
-A_variable = sprand(m, n, density);
+% 1. Create a non-coherent matrix
+% Create a non-coherent matrix with independent random rows
+A = sprand(m, n, density);
 
 % Condition number check of the matrix
-svMax = svds(A_variable, 1, 'largest');
-svMin = svds(A_variable, 1, 'smallest');
+svMax = svds(A, 1, 'largest');
+svMin = svds(A, 1, 'smallest');
 condition = svMax/svMin;
 fprintf('Condition number of the matrix is %.2f\n' , condition) % Check conditioning
 
 
-% 2. Test variable matrix against Randomized variations
+% 2. Test matrix against Kaczmarz variations
 % Initialize parameters
 x_true = randn(n, 1);
-b = A_variable * x_true;
+b = A * x_true;
 x0 = zeros(n, 1);
 
 % Initlize tracker vectors
@@ -40,25 +40,25 @@ for i = 1:numSims
     rng(i); % change randomization for each simulation
     % myKaczmarz
     tic;
-    [x1, itCount1, residualVec1] = myKaczmarz(A_variable, b, x0, maxIt, tol);
+    [x1, itCount1, residualVec1, errorVec1] = myKaczmarz(A, b, x0, maxIt, tol, x_true);
     times(i, 1) = toc;
     iterations(i, 1) = itCount1;
     
     % myRK
     tic;
-    [x2, itCount2, residualVec2] = myRK(A_variable, b, x0, maxIt, tol);
+    [x2, itCount2, residualVec2, errorVec2] = myRK(A, b, x0, maxIt, tol, x_true);
     times(i, 2) = toc;
     iterations(i, 2) = itCount2;
     
     % mySRK
     tic;
-    [x3, itCount3, residualVec3] = mySRK(A_variable, b, x0, maxIt, tol);
+    [x3, itCount3, residualVec3, errorVec3] = mySRK(A, b, x0, maxIt, tol, x_true);
     times(i, 3) = toc;
     iterations(i, 3) = itCount3;
     
     % mySRKWOR
     tic;
-    [x4, itCount4, residualVec4] = mySRKWOR(A_variable, b, x0, maxIt, tol);
+    [x4, itCount4, residualVec4, errorVec4] = mySRKWOR(A, b, x0, maxIt, tol, x_true);
     times(i, 4) = toc;
     iterations(i, 4) = itCount4;
 end

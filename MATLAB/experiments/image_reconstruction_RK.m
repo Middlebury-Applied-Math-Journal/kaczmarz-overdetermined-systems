@@ -1,28 +1,37 @@
-%% Experiment 1: Image Reconstruction
-% We will reconstruct an image by reverseusing the myKaczmarz method. 
+%% Experiment 1: Image Reconstruction Randomized
+% We will reconstruct an image by reverse-engineering an overdetermined 
+% sparse linear system and then using the myKaczmarz method. 
+clear all
+
+rng(1) % set our seed to 1
+% Establish inputs
+pixel = 32;
+m = 3000;
+n = pixel^2;
+density = .50; % how sparse our matrix should be
+maxIt = 10000;
+tol = 0.005;
+
 
 % 1. Set up Ax = b
-rng(1) % set our seed to 1
 
 % Load in the Modified Shepp–Logan test image as our solution
-imageTrue = phantom('Modified Shepp-Logan', 32);
+imageTrue = phantom('Modified Shepp-Logan', pixel);
 %imagesc(x_true)
 %colormap(gray)
 x_true = imageTrue(:); % turns the matrix into a solution vector. 
 
 % Generate a random A matrix and calculate the respective b vector
-A = sprand(3000, 1024, .50);
+A = sprand(m, n, density);
 b = A*x_true;
 % Set our initial guess, max iterations, and tolerance
-x0 = zeros(1024, 1);
-maxIt = 5000;
-tol = 0.005;
+x0 = zeros(n, 1);
 
-% Plug in our inputs into myKaczmarz
-[x, itCount, residualVec] = myKaczmarz(A, b, x0, maxIt, tol);
+% Plug in our inputs into myRK
+[x, itCount, residualVec, errorVec] = myRK(A, b, x0, maxIt, tol, x_true);
 
-imageApprox = reshape(x, [32,32]); % Reshape our vector back into an image format
-imageInitial = reshape(x0, [32,32]);
+imageApprox = reshape(x, [pixel,pixel]); % Reshape our vector back into an image format
+imageInitial = reshape(x0, [pixel,pixel]);
 
 % Reproduce images of various iterations
 % Image after 0 iterations
@@ -43,3 +52,6 @@ figure;
 imagesc(imageTrue);
 colormap(gray); axis image off;
 title(sprintf('True Image'));
+
+finalRes = residualVec(end);
+fprintf('Residual is %.2f\n' , finalRes) % Check conditioning
