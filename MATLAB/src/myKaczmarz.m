@@ -2,7 +2,7 @@ function [x, itCount, residualVec, errorVec] = myKaczmarz(A, b, x0, maxIt, tol, 
 % 
 % [x, itCount, residualVec] = myKaczmarz(A, b, x0, maxIt, tol)
 %
-% This function approximates the solution to Ax = b using the standard
+% This function approximates the solution to Ax = b using the cyclic
 % Kaczmarz method.
 %
 % Inputs:
