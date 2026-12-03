@@ -39,7 +39,7 @@ for i = 1:3
 end
 hold off
 xlabel("Iteration Count")
-ylabel("Squared Error")
+ylabel("Approximation Error")
 title("CK Approximation Error with Various Noise Levels")
 legend()
 grid on

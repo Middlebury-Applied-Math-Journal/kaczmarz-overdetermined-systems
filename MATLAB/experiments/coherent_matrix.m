@@ -49,7 +49,7 @@ plot(1:itCount4, residualVec4, LineWidth=2)
 hold off
 xlabel("Iteration Count")
 ylabel("Relative Residual")
-title("Row Selection Convegence for a Coherent Matrix")
+title("Row Selection Convergence for a Coherent Matrix")
 legend('CK', 'RK', 'SRK', 'SRKWOR')
 grid on
 
