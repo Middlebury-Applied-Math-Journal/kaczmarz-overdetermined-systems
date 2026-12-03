@@ -9,8 +9,8 @@ pixel = 32;
 m = 3000;
 n = pixel^2;
 density = .50; % how sparse our matrix should be
-maxIt = 5000;
-tol = 0.005;
+maxIt = 10000;
+tol = 0.00001;
 
 
 % 1. Set up Ax = b
@@ -39,16 +39,16 @@ figure;
 imagesc(imageInitial)
 colormap(gray)
 axis image off;
-title('Initial Image after 0 Iterations');
+title('Initial Image after 0 Iterations', 'FontSize', 16);
 
 % Image after 0 iterations
 figure;
 imagesc(imageApprox);
 colormap(gray); axis image off;
-title(sprintf('Reconstruction after %d Iterations', itCount));
+title(sprintf('Reconstruction after %d Iterations', itCount), 'FontSize', 16);
 
 % True image of the system
 figure;
 imagesc(imageTrue);
 colormap(gray); axis image off;
-title(sprintf('True Image'));
+title('True Image', 'FontSize', 16);

@@ -47,9 +47,10 @@ plot(1:itCount2, residualVec2, LineWidth=2)
 plot(1:itCount3, residualVec3, LineWidth=2)
 plot(1:itCount4, residualVec4, LineWidth=2)
 hold off
-xlabel("Iteration Count")
-ylabel("Relative Residual")
-title("Row Selection Convergence for a Coherent Matrix")
-legend('CK', 'RK', 'SRK', 'SRKWOR')
+xlabel("Iteration Count", 'FontSize', 16)
+ylabel("Relative Residual", 'FontSize', 16)
+set(gca, 'FontSize', 12, 'LineWidth', 1);
+title("Row Selection Convergence for a Coherent Matrix", 'FontSize', 16)
+legend('CK', 'RK', 'SRK', 'SRKWOR', 'FontSize', 12)
 grid on
 

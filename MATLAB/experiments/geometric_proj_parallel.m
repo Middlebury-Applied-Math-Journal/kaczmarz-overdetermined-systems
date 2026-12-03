@@ -52,8 +52,14 @@ plot(x_path(1, 2:end), x_path(2, 2:end), 'ko', 'MarkerFaceColor', 'k', 'MarkerSi
 plot(x_true(1), x_true(2), 'kp', 'MarkerFaceColor', 'y', 'MarkerSize', 20);
 
 xlim([0 8]); ylim([-1 7]);
-xlabel('x', 'FontSize', 12);
-ylabel('y', 'FontSize', 12);
-legend('\langleA_1, x\rangle = b_1', '\langleA_2, x\rangle = b_2', '\langleA_3, x\rangle = b_3', '\langleA_4, x\rangle = b_4', 'x_0', 'x_k', 'x_*', 'Location', 'northeast');
+xlabel('x', 'FontSize', 16);
+ylabel('y', 'FontSize', 16);
+set(gca, 'FontSize', 12, 'LineWidth', 1);
+legend('\langleA_1, x\rangle = b_1', ...
+    '\langleA_2, x\rangle = b_2', ...
+    '\langleA_3, x\rangle = b_3', ...
+    '\langleA_4, x\rangle = b_4', ...
+    'x^{(0)}', 'x^{(k)}', 'x^*', ...
+    'Location', 'northeast', 'FontSize', 12);
 grid on; 
-title("Geometric Convergence of a Coherent System")
+title("Geometric Convergence of a Coherent System", 'FontSize', 16)

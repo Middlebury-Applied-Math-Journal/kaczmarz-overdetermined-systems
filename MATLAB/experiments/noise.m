@@ -38,8 +38,9 @@ for i = 1:3
     
 end
 hold off
-xlabel("Iteration Count")
-ylabel("Approximation Error")
-title("CK Approximation Error with Various Noise Levels")
-legend()
+xlabel("Iteration Count", 'FontSize', 16)
+ylabel("Approximation Error", 'FontSize', 16)
+set(gca, 'FontSize', 12, 'LineWidth', 1);
+title("CK Approximation Error with Various Noise Levels", 'FontSize', 16)
+legend('FontSize', 12)
 grid on

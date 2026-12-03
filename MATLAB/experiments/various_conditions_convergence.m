@@ -41,10 +41,9 @@ for c = 1:num_cond
 end
 
 hold off
-% set y axis to log scale
-% set(gca, 'YScale', 'log', 'FontSize', 12);
-xlabel("Iteration Count")
-ylabel("Approximation Error")
-title("Matrix Condition Numbers on Cyclic and Randomized Kaczmarz")
-legend()
+xlabel("Iteration Count", 'FontSize', 12)
+ylabel("Approximation Error", 'FontSize', 12)
+set(gca, 'FontSize', 12, 'LineWidth', 1);
+title("Matrix Conditioning on Cyclic and Randomized Kaczmarz", 'FontSize', 16)
+legend('FontSize', 12)
 grid on
