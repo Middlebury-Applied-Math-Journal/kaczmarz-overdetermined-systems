@@ -56,8 +56,8 @@ plot(x_true(1), x_true(2), 'kp', 'MarkerFaceColor', 'y', 'MarkerSize', 20);
 
 
 xlim([0 8]); ylim([0 8]);
-xlabel('x', 'FontSize', 16);
-ylabel('y', 'FontSize', 16);
+xlabel('x_1', 'FontSize', 16);
+ylabel('x_2', 'FontSize', 16);
 set(gca, 'FontSize', 12, 'LineWidth', 1);
 legend('\langleA_1, x\rangle = b_1', ...
     '\langleA_2, x\rangle = b_2', ...

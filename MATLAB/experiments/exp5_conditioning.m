@@ -1,4 +1,4 @@
-%% Experiment 2: Ill-Conditioned slowdown for all Kaczmarz variations
+%% Experiment 5: Ill-Conditioned slowdown for all Kaczmarz variations
 % This experiment tests Cyclic Kaczmarz and Randomized Kaczmarz across
 % various matrix condition numbers, demonstrating the slowdown of
 % convergence for both row-selection schemes. 

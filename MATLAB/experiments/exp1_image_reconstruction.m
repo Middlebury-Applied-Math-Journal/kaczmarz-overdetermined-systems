@@ -9,7 +9,7 @@ pixel = 32;
 m = 3000;
 n = pixel^2;
 density = .50; % how sparse our matrix should be
-maxIt = 10000;
+maxIt = 1000;
 tol = 0.00001;
 
 
@@ -52,3 +52,6 @@ figure;
 imagesc(imageTrue);
 colormap(gray); axis image off;
 title('True Image', 'FontSize', 16);
+
+% Display final error
+fprintf('Error: %f', errorVec(end));

@@ -1,4 +1,4 @@
-%% Experiment 5: Noise effect on Error
+%% Experiment 4: Noise effect on Error
 % Test how adding noise leads to a convergence to an error floor
 % Compares three different noise levels
 
