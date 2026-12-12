@@ -3,7 +3,7 @@ function [x, itCount, residualVec, errorVec] = mySRK(A, b, x0, maxIt, tol, x_tru
 % [x, itCount, residualVec] = mySRK(A, b, x0, maxIt, tol)
 %
 % This function approximates the solution to Ax = b using the Simple 
-% Randomized Kaczmarz method. Compared to the standard Kaczmarz method, 
+% Randomized Kaczmarz method. Compared to the cyclic Kaczmarz method, 
 % this randomized variation randomly selects a row for each iteration using
 % a uniform probabilty distribution. 
 %

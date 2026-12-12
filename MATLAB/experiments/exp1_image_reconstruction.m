@@ -10,7 +10,7 @@ m = 3000;
 n = pixel^2;
 density = .50; % how sparse our matrix should be
 maxIt = 1000;
-tol = 0.00001;
+tol = 1e-12; % ensures that the reconstruction does not converge
 
 
 % 1. Set up Ax = b

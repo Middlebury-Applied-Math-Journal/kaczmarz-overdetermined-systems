@@ -3,7 +3,7 @@ function [x, itCount, residualVec, errorVec] = myRK(A, b, x0, maxIt, tol, x_true
 % [x, itCount, residualVec] = myRK(A, b, x0, maxIt, tol)
 %
 % This function approximates the solution to Ax = b using the
-% Randomized Kaczmarz method. Compared to the classical Kaczmarz method,
+% Randomized Kaczmarz method. Compared to the cyclic Kaczmarz method,
 % this variation randomly selects a row for each iteration using a norm-
 % proportional probabilty distribution. 
 %

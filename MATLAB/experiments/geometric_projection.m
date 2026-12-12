@@ -30,7 +30,6 @@ for k = 1:maxIt
     x_path(:, k+1) = x; % add step into the path tracker
 end
 
-
 % Plot
 figure;
 hold on; 
@@ -54,7 +53,6 @@ plot(x0(1), x0(2), 'ro', 'MarkerFaceColor', 'r', 'MarkerSize', 9);
 plot(x_path(1, 2:end), x_path(2, 2:end), 'ko', 'MarkerFaceColor', 'k', 'MarkerSize', 7.5);
 plot(x_true(1), x_true(2), 'kp', 'MarkerFaceColor', 'y', 'MarkerSize', 20);
 
-
 xlim([0 8]); ylim([0 8]);
 xlabel('x_1', 'FontSize', 16);
 ylabel('x_2', 'FontSize', 16);
@@ -67,4 +65,3 @@ legend('\langleA_1, x\rangle = b_1', ...
     'Location', 'northeast', 'FontSize', 12);
 grid on; 
 title("Geometric Convergence of a Non-Coherent System", 'FontSize', 16)
-

@@ -27,7 +27,6 @@ for k = 1:maxIt
     x_path(:, k+1) = x; % add step into the path tracker
 end
 
-
 % Plot
 figure;
 hold on; 

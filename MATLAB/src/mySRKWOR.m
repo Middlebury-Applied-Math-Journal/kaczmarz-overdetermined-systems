@@ -3,7 +3,7 @@ function [x, itCount, residualVec, errorVec] = mySRKWOR(A, b, x0, maxIt, tol, x_
 % [x, itCount, residualVec] = mySRKWOR(A, b, x0, maxIt, tol)
 %
 % This function approximates the solution to Ax = b using the Simple 
-% Randomized Kaczmarz without replacement. Compared to the classical 
+% Randomized Kaczmarz without replacement. Compared to the cyclic
 % Kaczmarz method, this variation ensures that every row gets visited 
 % before repeating its cycle. This method shuffles once during 
 % preprocessing, then uses two-fold indexing

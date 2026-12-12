@@ -1,6 +1,6 @@
 %% Experiment 4: Noise effect on Error
-% Test how adding noise leads to a convergence to an error floor
-% Compares three different noise levels
+% Test how adding noise leads to a convergence to an error floor.
+% Compares three different noise levels.
 
 clear all
 
@@ -9,8 +9,8 @@ rng (1);
 m = 500;
 n = 100;
 density = .1; % determines how sparse our matrix should be
-maxIt = 2000;
-tol = 0.005;
+maxIt = 3000;
+tol = 1e-12; % ensures that the methods do not converge
 etaList = [0.3, 0.1, 0.01];
 
 % Initialize parameters

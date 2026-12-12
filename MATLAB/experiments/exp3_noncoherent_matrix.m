@@ -1,5 +1,5 @@
 %% Experiment 3: Kaczmarz Variations solving systems with Non-Coherent Matrices
-% In this experiment, we will test the Classical and various Randomized
+% In this experiment, we will test the cyclic and various randomized
 % Kaczmarz methods. Our system will have a non-coherent matrix that is well
 % conditioned. We will test both iteration count and computation time. 
 clear all
@@ -9,18 +9,17 @@ rng (1);
 m = 5000;
 n = 1000;
 density = .1; % determines how sparse our matrix should be
-maxIt = 20000;
-tol = 0.005;
-numSims = 3;
+maxIt = 50000;
+tol = 1e-4;  % 0.0001
+numSims = 5;
 
-% 1. Create a non-coherent matrix
-% Create a non-coherent matrix with independent random rows
+% 1. Create a non-coherent matrix with independent random rows
 A = sprand(m, n, density);
 
 % Condition number check of the matrix
-svMax = svds(A, 1, 'largest');
-svMin = svds(A, 1, 'smallest');
-condition = svMax/svMin;
+sv_max = svds(A, 1, 'largest');
+sv_min = svds(A, 1, 'smallest');
+condition = sv_max/sv_min;
 fprintf('Condition number of the matrix is %.2f\n' , condition) % Check conditioning
 
 

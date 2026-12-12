@@ -20,7 +20,7 @@ b_delta = b + e;
 
 % Run Classical Cyclic Kaczmarz for 10 iterations
 x0 = [7; 1];
-maxIt = 8;
+maxIt = 10;
 x_path = zeros(2, maxIt + 1); % intialize tracking
 x_path(:, 1) = x0;
 
@@ -35,7 +35,6 @@ for k = 1:maxIt
     x = x + ((b_delta(i) - row * x) / (aNormSq(i)) * row'); % update approximation
     x_path(:, k+1) = x; % add step into the path tracker
 end
-
 
 % Plot
 figure;
