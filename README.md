@@ -19,13 +19,13 @@ The MATLAB files exp1_image_reconstruction under experiments and validate_solver
 
 ## Attribution and AI Disclosure statement
 
-# AI tool usage
+### AI tool usage
 
 Code: Used Gemini as a learning aid to explore implementation alternatives.
 Figures: Used Gemini to transform hand-drawn diagrams into Tikz diagrams.
 Article: Used Gemini to identify grammatical issues in prose. 
 
-# Existing Repositories and Code Resources
+### Existing Repositories and Code Resources
 
 [Randomized-Kaczmarz-Algorithm](https://github.com/LeeeeeLy/Randomized-Kaczmarz-Algorithm/tree/main): Adapted the framework of 'kaczmarz.m' to construct 'myKaczmarz' by modifying the row indexing, stopping criteria, and preprocessing.
 	
