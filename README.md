@@ -21,10 +21,8 @@ The MATLAB files exp1_image_reconstruction under experiments and validate_solver
 
 ### AI tool usage
 
-Code: Used Gemini as a learning aid to explore implementation alternatives.
-
-Figures: Used Gemini to transform hand-drawn diagrams into Tikz diagrams.
-
+Code: Used Gemini as a learning aid to explore implementation alternatives.\
+Figures: Used Gemini to transform hand-drawn diagrams into Tikz diagrams.\
 Article: Used Gemini to identify grammatical issues in prose. 
 
 ### Existing Repositories and Code Resources
