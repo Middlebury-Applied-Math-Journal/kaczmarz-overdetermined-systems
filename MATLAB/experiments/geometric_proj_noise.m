@@ -36,15 +36,17 @@ for k = 1:maxIt
     x_path(:, k+1) = x; % add step into the path tracker
 end
 
-% Plot
-figure;
-hold on; 
+% Initialize x values
 x_vals = linspace(0, 10, 300);
 
-% Plot hyperplanes
+% Solve for respective y values for each hyperplane 
 y1 = (b_delta(1) - A(1, 1) * x_vals) / A(1, 2);
 y2 = (b_delta(2) - A(2, 1) * x_vals) / A(2, 2);
 y3 = (b_delta(3) - A(3, 1) * x_vals) / A(3, 2);
+
+% Plot hyperplanes
+figure;
+hold on; 
 plot(x_vals, y1, 'Color', 'c', 'LineWidth', 1.6);
 plot(x_vals, y2, 'Color', 'g', 'LineWidth', 1.6);
 plot(x_vals, y3, 'Color', 'b', 'LineWidth', 1.6);
@@ -57,6 +59,7 @@ plot(x0(1), x0(2), 'ro', 'MarkerFaceColor', 'r', 'MarkerSize', 9);
 plot(x_path(1, 2:end), x_path(2, 2:end), 'ko', 'MarkerFaceColor', 'k', 'MarkerSize', 7.5);
 plot(x_true(1), x_true(2), 'kp', 'MarkerFaceColor', 'y', 'MarkerSize', 20);
 
+% Formatting
 xlim([0 8]); ylim([0 8]);
 xlabel('x_1', 'FontSize', 16);
 ylabel('x_2', 'FontSize', 16);

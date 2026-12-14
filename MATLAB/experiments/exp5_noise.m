@@ -11,7 +11,10 @@ n = 100;
 density = .1; % determines how sparse our matrix should be
 maxIt = 3000;
 tol = 1e-12; % ensures that the methods do not converge
+
+% List the desired noise levels to test
 etaList = [0.3, 0.1, 0.01];
+num_eta = length(etaList);
 
 % Initialize parameters
 A = sprand(m, n, density);
@@ -23,7 +26,7 @@ x0 = zeros(n, 1);
 figure
 hold on
 
-for i = 1:3
+for i = 1:num_eta
     % Add noise to system
     eta = etaList(i);
     sigma = (eta * norm(b)) / sqrt(m);

@@ -12,7 +12,6 @@ density = .50; % how sparse our matrix should be
 maxIt = 1000;
 tol = 1e-12; % ensures that the reconstruction does not converge
 
-
 % 1. Set up Ax = b
 
 % Load in the Modified Shepp–Logan test image as our solution
@@ -41,7 +40,7 @@ colormap(gray)
 axis image off;
 title('Initial Image after 0 Iterations', 'FontSize', 16);
 
-% Image after 0 iterations
+% Image after maxIt iterations
 figure;
 imagesc(imageApprox);
 colormap(gray); axis image off;
