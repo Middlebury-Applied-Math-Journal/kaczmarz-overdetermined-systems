@@ -47,3 +47,30 @@ set(gca, 'FontSize', 12, 'LineWidth', 1);
 title("CK Approximation Error with Various Noise Levels", 'FontSize', 16)
 legend('FontSize', 12)
 grid on
+%% Error experiment but for RK
+
+% Plot graph
+figure
+hold on
+
+for i = 1:num_eta
+    % Add noise to system
+    eta = etaList(i);
+    sigma = (eta * norm(b)) / sqrt(m);
+    e = sigma * randn(m, 1);
+    b_error = b + e;
+
+    % Run myKaczmarz
+    [x, itCount, residualVec, errorVec] = myRK(A, b_error, x0, maxIt, tol, x_true);
+
+    % Let's plot the squared error of myKaczmarz
+    plot(1:itCount, errorVec, 'LineWidth', 2.5, 'DisplayName', sprintf('\\eta = %.2f', eta))
+    
+end
+hold off
+xlabel("Iteration Count", 'FontSize', 16)
+ylabel("Approximation Error", 'FontSize', 16)
+set(gca, 'FontSize', 12, 'LineWidth', 1);
+title("RK Approximation Error with Various Noise Levels", 'FontSize', 16)
+legend('FontSize', 12)
+grid on

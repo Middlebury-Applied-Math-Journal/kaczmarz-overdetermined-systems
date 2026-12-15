@@ -2,7 +2,6 @@ During my time at Middlebury College, mathematics has brought me great joy, frus
 
 When I stepped into the more applied and computational courses, like Numerical Linear Algebra, they challenged my view on mathematics completely. Rather than searching for a single solution, I learned to appreciate the importance of approximation and algorithmic efficiency when navigating messy, real-world problems. Unlike the textbook exercises we use to study, real-world problems are never cookie-cutter, and learning how to adapt and draw from a full toolkit became one of my biggest takeaways.
 
-While I enjoy solving complicated problems or puzzles, the true reward and satisfaction come from pushing through the hardships to get there. These moments of struggle taught me that confusion and failure are not only normal, but necessary for learning. Mathematics has become a pillar of my life because of these lessons that shape the way I approach problems every day.
-
+Even though I enjoy solving complicated problems or puzzles, the true reward and satisfaction come from pushing through the hardships to get there. These moments of struggle taught me that confusion and failure are not only normal, but necessary for learning. Mathematics has become a pillar of my life because of these lessons that shape the way I approach problems every day.
 
 While I have learned so much in my classes, the lessons that have had the greatest impact on me have been beyond the classroom. Math has allowed me to prove to myself that I can learn, reinforcing that frustration and failure are prerequisites to mastery and growth. Above all, math has brought me lifelong friends and mentors I can rely on.
